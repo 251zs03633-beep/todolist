@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ToDoリスト</title>
+    <style>
+        /* ===== CSS ===== */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input {
+            width: 70%;
+            padding: 8px;
+        }
+
+        button {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            margin: 10px 0;
+            padding: 8px;
+            background: #e3e3e3;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .done {
+            text-decoration: line-through;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>ToDoリスト</h1>
+
+    <div class="container">
+        <input type="text" id="taskInput" placeholder="やることを入力">
+        <button onclick="addTask()">追加</button>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+        // ===== JavaScript =====
+        function addTask() {
+            const input = document.getElementById("taskInput");
+            const taskText = input.value;
+
+            if (taskText === "") {
+                alert("タスクを入力してください");
+                return;
+            }
+
+            const li = document.createElement("li");
+            li.textContent = taskText;
+
+            // クリックで完了表示
+            li.onclick = function() {
+                li.classList.toggle("done");
+            };
+
+            // 削除ボタン
+            const deleteBtn = document.createElement("button");
+            deleteBtn.textContent = "削除";
+            deleteBtn.onclick = function(event) {
+                event.stopPropagation();
+                li.remove();
+            };
+
+            li.appendChild(deleteBtn);
+
+            document.getElementById("taskList").appendChild(li);
+
+            input.value = "";
+        }
+    </script>
+
+</body>
+</html>
